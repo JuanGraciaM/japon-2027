@@ -76,12 +76,12 @@ const photos={
  'Ryokan tradicional':['My_room_in_the_ryokan_in_Kyoto.jpg','e/e6',500,'Esme Vos','by/2.0'],
  'Hotel cápsula':['First_Cabin_Ichigaya_Capsule.jpg','9/9f',330,'Kanesue','by/2.0'],
  'Templo budista':['Our_Japanese-style_room_in_Zenkoji_shukubo_(6155510607).jpg','3/38',330,'Maarten Heerlien','by/2.0'],
- 'Hostel':['Bunka_Hostel_(25204308015).jpg','HOSTEL_HASH',330,'kennejima','by/2.0'],
+ 'Hostel':['Bunka_Hostel_(25204308015).jpg','6/63',330,'kennejima','by/2.0'],
  'Machiya o casa tradicional':['Narai-juku_-_Naraijuku6562.jpg','1/13',500,'lumoplank','zero/1.0']
 };
 const photoUrl=key=>{const [f,hash,w]=photos[key];return 'https://thumb.wikimedia.org/wikipedia/commons/thumb/'+hash+'/'+encodeURIComponent(f)+'/'+w+'px-'+encodeURIComponent(f)};
 function PhotoCredits(){return <details className="photo-credits"><summary>Créditos de fotografías</summary>{Object.entries(photos).map(([name,[f,,,author,license]])=><p key={name}>{name}: <a href={'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f)} target="_blank" rel="noreferrer">{author}</a> · <a href={'https://creativecommons.org/'+(license.startsWith('zero')?'publicdomain/':'licenses/')+license+'/'} target="_blank" rel="noreferrer">{license.startsWith('zero')?'CC0':'CC '+license.toUpperCase()}</a> · recorte de visualización</p>)}</details>}
-function LodgingArt({kind}){return <img className="lodging-art" src={photoUrl(kind)} alt={'Ejemplo real: '+kind} loading="lazy" decoding="async" onError={e=>{e.currentTarget.hidden=true}}/>}
+function LodgingArt({kind}){return <img className="lodging-art" src={photoUrl(kind)} alt={'Ejemplo real: '+kind} loading="lazy" decoding="async" onError={e=>{if(!e.currentTarget.dataset.retried){e.currentTarget.dataset.retried='1';e.currentTarget.src=photoUrl(kind).replace('thumb.wikimedia.org','upload.wikimedia.org')}else{e.currentTarget.hidden=true}}}/>}
 function Field({q,answers,change}){
  const [k,label,type,opts]=q,v=answers[k],list=Array.isArray(v)?v:[];
  const [editing,Edit]=useState(false);
