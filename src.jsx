@@ -4,7 +4,9 @@ import {createClient} from '@supabase/supabase-js';
 import './style.css';
 const db=createClient(import.meta.env.VITE_SUPABASE_URL,import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
 const sections=['Inicio','Nuestros perfiles','Descubrir Japón','Experiencias','Festivales y eventos','Favoritos','Fechas y clima','Itinerario','Presupuesto','Reservas y preparativos','Diario'];
-const symbols=['⌂','✦','⌘','☀','✺','♡','◷','↗',''Todavía no lo sé';
+const symbols=['⌂','✦','⌘','☀','✺','♡','◷','↗','$','✓','▤'];
+const chapterColors=['#e94b45','#365bc8','#008b80','#cf7218','#a43b78','#365bc8','#008b80','#e94b45'];
+const pending='Todavía no lo sé';
 const durations=['21 días · 3 semanas','28 días · 4 semanas','35 días · 5 semanas'];
 const spend=['Gastronomía','Alojamiento','Experiencias únicas','Transporte y comodidad','Compras personales','Extender el viaje'];
 const blocks=[
