@@ -43,3 +43,11 @@ h1,h2,h3{font-weight:600;letter-spacing:-.035em}.hero{min-height:430px;justify-c
 /* Separación entre portada y cuestionario sin tarjetas de resumen */
 .hero + .mission { margin-top: 28px; }
 @media (max-width:700px) { .hero + .mission { margin-top: 20px; } }
+
+/* V6.1: explicit interest headings and photographic destination ranking */
+.stage .question-title{display:block!important;font-size:16px;font-weight:700;line-height:1.4;color:#172c45;visibility:visible;opacity:1}
+.stage .interest-question{gap:9px}.interest-question .ratings{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.interest-question .ratings button{width:100%;padding:8px 0;min-height:46px}.rating-labels{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#536477}
+.interest-intro{margin:26px 0 12px;padding:3px 2px}.interest-intro h4{font-size:21px;color:#172c45;margin:0;line-height:1.3}.interest-intro p{margin:5px 0 10px;color:#536477;font-size:14px}.rating-guide{display:flex;justify-content:space-between;gap:8px;background:#e7efff;border-radius:10px;padding:10px;font-size:13px;color:#254581}.rating-guide b{font-weight:700}
+.choices.ordered .place-card{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;padding:8px;text-align:left}.place-card .lodging-art{aspect-ratio:4/3;object-fit:cover;border-radius:8px}.place-card-copy{display:block;min-width:0}.place-card-copy strong{font-weight:700;display:block;color:#172c45}.place-card-copy small{display:block;margin-top:5px;color:#536477}
+.place-ranked .rank-name .lodging-art{width:100%;max-width:185px;aspect-ratio:3/2;object-fit:cover;margin-bottom:8px}.place-ranked .rank-name>span{display:block}
+@media(max-width:380px){.choices.ordered .place-card{grid-template-columns:90px minmax(0,1fr);gap:9px}.stage .question-title{font-size:15px}}
