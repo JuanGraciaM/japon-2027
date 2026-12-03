@@ -139,3 +139,14 @@ footer{border-color:#D8C6B5;color:#5B5047}.photo-credits a{color:var(--fuji)}
 @media (display-mode: standalone) and (max-width:700px){
   header{height:calc(60px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
 }
+
+/* Partial comparison */
+.comparison .comparison-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;padding:8px 0 16px}
+.compare-status{display:inline-flex;align-items:center;gap:4px;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:600;max-width:100%;width:fit-content}
+.comparison-counts .compare-status{width:100%}
+.compare-status.match{background:#D8EFE8;color:#075C4D}
+.compare-status.partial{background:#FFF0C4;color:#735018}
+.compare-status.different{background:#FCE3E9;color:#93253D}
+.compare-status.pending{background:#E9EDF1;color:#46596B}
+.comparison .compare-row{border-top:1px solid var(--line);padding:14px 0;display:grid;justify-items:start;gap:7px}
+.compare-row p{margin:0;overflow-wrap:anywhere;font-size:14px}.compare-row small{color:#735018}
