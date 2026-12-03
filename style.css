@@ -128,3 +128,14 @@ footer{border-color:#D8C6B5;color:#5B5047}.photo-credits a{color:var(--fuji)}
  .bottom-nav button{min-height:51px;max-width:160px}
  .save{bottom:calc(65px + env(safe-area-inset-bottom))}
 }
+
+/* iOS standalone: extend the red header behind the status bar. */
+@media (display-mode: standalone) {
+  html,body{background:var(--red)}
+  #root{min-height:100dvh;background:var(--paper)}
+  header{background:var(--red);padding-top:env(safe-area-inset-top);height:calc(68px + env(safe-area-inset-top))}
+  #root:has(> .login)::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--red);z-index:20;pointer-events:none}
+}
+@media (display-mode: standalone) and (max-width:700px){
+  header{height:calc(60px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+}
